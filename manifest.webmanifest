@@ -1,7 +1,7 @@
 {
-  "name": "Questlife — Tu aventura diaria",
+  "name": "Questlife — Cinco caminos",
   "short_name": "Questlife",
-  "description": "Convierte tus hábitos diarios en misiones RPG.",
+  "description": "Cinco facciones independientes para convertir hábitos en misiones RPG.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

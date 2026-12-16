@@ -1,31 +1,32 @@
-# Questlife — primera versión (0.1)
+# Questlife 0.3.1 — Base de facciones (corrección de fecha)
 
-PWA básica para iPhone, con estética pixel-art y progreso RPG.
+PWA instalable para iPhone, desarrollada en HTML/CSS/JavaScript sin frameworks ni backend.
 
-## Arquitectura
-- `index.html`: interfaz y lógica en HTML, CSS y JavaScript sin frameworks.
-- `manifest.webmanifest`: configuración de instalación.
-- `sw.js`: caché para acceso offline.
-- `icons/`: iconos de la app.
-- `localStorage`: personaje, hábitos, recompensas y registros locales.
+## Incluye
+- Actualización de la fecha local al reanudar la PWA y al cambiar de día, incluso si permanecía abierta en segundo plano.
+- Selección inicial de cinco facciones: Caballeros (Guardián), Samuráis (Kensei), Vikingos (Invasor), Wu Lin (Tiandi) y Forasteros (Pirata).
+- Progreso de facción independiente: nivel, XP, oro, atributos, misiones, programación semanal, historial y compras.
+- Cambio de facción en cualquier momento.
+- Misiones compartidas con XP y oro de aventurero globales, separadas de la progresión de cada facción.
+- Misiones específicas de la facción activa.
+- Misiones programables por día, descansos sin penalización, rachas y registro de siete días.
+- Exportación e importación de respaldo JSON.
+- Migración automática del guardado v0.1/v0.2: la partida anterior se conserva en Caballeros.
+- Guardado automático local mediante `localStorage`.
 
-## Funciones
-- Personaje editable (nombre y clase).
-- Nivel y barra de XP: cada 100 XP se sube un nivel.
-- Oro por completar hábitos.
-- Misiones diarias editables: crear, editar recompensas, completar, deshacer y eliminar.
-- Racha por hábito y registro de los últimos siete días.
-- Exportar e importar respaldo JSON.
-- Reiniciar partida.
+## Publicación en GitHub Pages
+Subir/reemplazar en la raíz del repositorio `index.html`, `sw.js`, `manifest.webmanifest`, `README.md` y conservar `icons/` con `icon-192.png` y `icon-512.png`.
 
-## Probar
-Abre `index.html` en un navegador moderno. Para instalar como PWA y usar el service worker/offline, publica esta carpeta en HTTPS o utiliza `localhost`.
+## Modelo de progreso
+- Las misiones compartidas aportan al contador global de XP/oro de aventurero. No modifican XP, nivel ni atributos de las cinco facciones.
+- Las misiones específicas solo afectan a la facción activa.
+- Cada facción tiene su propio registro de completados y progreso.
+- El catálogo de misiones iniciales es provisional y se podrá personalizar.
 
-## Instalar en iPhone
-1. Publica el contenido de esta carpeta en un hosting estático HTTPS (por ejemplo, GitHub Pages o Netlify).
-2. Abre la URL publicada en Safari.
-3. Toca Compartir → Añadir a pantalla de inicio.
-4. Abre Questlife desde el nuevo icono.
+## Privacidad y respaldo
+Los datos permanecen en el almacenamiento local del navegador/PWA. No hay cuentas ni sincronización en la nube. Exportar respaldo periódicamente antes de borrar datos del navegador o reinstalar la app.
 
-## Datos y privacidad
-Los datos se guardan localmente en el navegador del dispositivo. No hay cuenta, servidor ni sincronización entre dispositivos. Usa “Respaldar progreso” periódicamente. Borrar los datos del navegador puede borrar la partida.
+
+## Actualización 0.3.1
+- Se conserva la clave de guardado `questlife_save_v1` y la migración automática de v0.1/v0.2.
+- Se incrementó el nombre de caché del service worker para forzar la descarga de los archivos actualizados.
